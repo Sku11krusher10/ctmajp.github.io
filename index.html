@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b20">
+  <meta name="description" content="ctmajp — a neon arcade for browser games.">
+  <title>ctmajp — Neon Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ctmajp home"><span class="brand-mark">C</span><span>ctma<span class="brand-accent">jp</span></span></a>
+    <nav><a class="nav-link active" href="#games">Discover</a><a class="nav-link" href="#about">About</a></nav>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-label">ARCADE ONLINE</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> YOUR NEXT HIGH SCORE STARTS HERE</div>
+        <h1>Play something<br><span class="gradient-text">legendary.</span></h1>
+        <p>A growing collection of quick, fun browser games. Pick a game and jump straight in.</p>
+        <a class="primary-btn" href="#games">Explore games <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="arcade-cube"><div class="cube-face">ct<span>+</span></div><div class="cube-glow"></div></div>
+        <div class="float-chip chip-one">1UP</div><div class="float-chip chip-two">★</div><div class="float-chip chip-three">PLAY</div>
+      </div>
+    </section>
+
+    <section class="library" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Game library<span class="heading-period">.</span></h2></div>
+        <div class="game-count"><span id="gameCount">03</span> GAMES</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off"><kbd>/</kbd></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All games</button>
+          <button class="filter" data-category="Arcade">Arcade</button>
+          <button class="filter" data-category="Puzzle">Puzzle</button>
+          <button class="filter" data-category="Sports">Sports</button>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>No games found. Try another search.</div>
+    </section>
+
+    <section class="feature-strip" id="about">
+      <div class="feature-icon">✦</div><div><h3>Small games. Big energy.</h3><p>ctmajp is built to make finding your next quick game easy. More titles can be added as you grow the collection.</p></div>
+      <div class="feature-tag">BUILT FOR THE BROWSER</div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">C</span><span>ctma<span class="brand-accent">jp</span></span></a><span>© <span id="year"></span> CTMAJP ARCADE</span><span class="footer-note">Made for fun <b>✦</b></span></footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="game-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="game-window-bar"><div class="window-title"><span class="status-dot"></span><span id="modalTitle">Game</span></div><div class="window-controls"><button id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button><button data-close title="Close" aria-label="Close">×</button></div></div>
+      <iframe id="gameFrame" title="Game window" src="about:blank" allow="fullscreen; gamepad" loading="lazy"></iframe>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
